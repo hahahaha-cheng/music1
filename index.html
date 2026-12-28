@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="Aurora 音樂作品集與線上播放器" />
+  <title>AURORA — 音樂作品集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header container">
+    <a class="brand" href="#top" aria-label="回到首頁">
+      <span class="brand-mark">✦</span>
+      <span>AURORA</span>
+    </a>
+    <nav class="nav-links" aria-label="主要選單">
+      <a href="#music">音樂</a>
+      <a href="#about">關於</a>
+    </nav>
+    <a class="header-cta" href="#music">立即聆聽 <span>↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-dot"></span>獨立音樂創作者</p>
+        <h1>把夜晚的<br /><em>微光</em>寫成歌。</h1>
+        <p class="hero-description">在城市安靜下來以後，讓旋律替你保留那些還沒說完的故事。</p>
+        <a class="primary-button" href="#music">探索我的音樂 <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="專輯封面視覺">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="album-cover">
+          <div class="cover-glow"></div>
+          <div class="cover-lines"></div>
+          <span class="cover-caption">SINGLE / 01</span>
+          <strong>돌고<br />돌아,<br /><span>너에게로</span></strong>
+          <small>돌고 돌아, 너에게로</small>
+        </div>
+        <span class="floating-note note-one">♪</span>
+        <span class="floating-note note-two">✧</span>
+      </div>
+    </section>
+
+    <section class="music-section container" id="music">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LATEST RELEASE</p>
+          <h2>最新作品</h2>
+        </div>
+        <label class="search-box" aria-label="搜尋歌曲">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="搜尋歌曲..." />
+        </label>
+      </div>
+
+      <div class="track-list" id="trackList"></div>
+    </section>
+
+    <section class="about-section container" id="about">
+      <div class="about-card">
+        <p class="eyebrow">A LITTLE ABOUT ME</p>
+        <h2>聲音是記憶<br />留下的形狀。</h2>
+        <p>我用合成器、鋼琴和一點點不完美的噪音，拼出屬於夜行者的聲景。謝謝你在這裡，願每一首歌都能陪你走一小段路。</p>
+        <div class="signature">A /</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat"><strong>01</strong><span>已發行單曲</span></div>
+        <div class="stat"><strong>∞</strong><span>正在寫的故事</span></div>
+        <div class="quote">“Music is the space<br />between the notes.”</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <span>© 2025 AURORA MUSIC</span>
+    <span>MADE FOR LATE-NIGHT LISTENERS</span>
+  </footer>
+
+  <div class="player-bar" id="playerBar" aria-label="音樂播放器">
+    <div class="player-inner container">
+      <div class="now-playing">
+        <div class="mini-cover">✦</div>
+        <div><strong id="nowTitle">尚未播放歌曲</strong><span id="nowArtist">AURORA</span></div>
+      </div>
+      <div class="player-controls">
+        <button class="icon-button" id="prevButton" aria-label="上一首">⏮</button>
+        <button class="play-button" id="playButton" aria-label="播放">▶</button>
+        <button class="icon-button" id="nextButton" aria-label="下一首">⏭</button>
+      </div>
+      <div class="timeline-wrap">
+        <span id="currentTime">0:00</span>
+        <input id="progressBar" type="range" min="0" max="100" value="0" aria-label="播放進度" />
+        <span id="duration">0:00</span>
+      </div>
+      <div class="volume-wrap">
+        <span>⌕</span>
+        <input id="volumeBar" type="range" min="0" max="1" value="0.8" step="0.01" aria-label="音量" />
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
